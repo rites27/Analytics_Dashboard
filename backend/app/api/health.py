@@ -7,7 +7,7 @@ from app.core.config import settings
 router = APIRouter(tags=["health"])
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])
 async def health_check() -> dict[str, str]:
     """Return service health status and application name."""
     return {
